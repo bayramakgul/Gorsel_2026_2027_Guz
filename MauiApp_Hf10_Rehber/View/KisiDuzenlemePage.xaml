@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="MauiApp_Hf10_Rehber.View.KisiDuzenlemePage"
+    xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:d="http://schemas.microsoft.com/dotnet/maui/global/design"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:MauiApp_Hf10_Rehber.View"
+    mc:Ignorable="d">
+
+    <ScrollView>
+
+        <VerticalStackLayout Margin="30">
+            <Border Margin="10">
+                <VerticalStackLayout>
+                    <Image x:Name="ImgKisi" Aspect="AspectFit" 
+                       HeightRequest="100" Source="user.png" />
+
+                    <HorizontalStackLayout Spacing="30" HorizontalOptions="Center" VerticalOptions="Center">
+                        <ImageButton Source="camera.png" WidthRequest="50" HeightRequest="50" Clicked="CameraButton_Clicked"/>
+                        <ImageButton Source="image.png" WidthRequest="50" HeightRequest="50" Clicked="GalleryButton_Clicked"/>
+                        <ImageButton Source="trash.png" WidthRequest="50" HeightRequest="50" Clicked="TrashButton_Clicked"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20" 
+              RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10">
+
+                <Label Text="Ad:" Grid.Column="0" Grid.Row="0"/>
+                <Entry x:Name="AdEntry" Grid.Column="1" Grid.Row="0"/>
+
+                <Label Text="Soyad:" Grid.Column="0" Grid.Row="1"/>
+                <Entry x:Name="SoyadEntry" Grid.Column="1" Grid.Row="1"/>
+
+                <Label Text="Telefon:" Grid.Column="0" Grid.Row="2"/>
+                <Entry x:Name="TelefonEntry" Grid.Column="1" Grid.Row="2"/>
+
+                <Label Text="Email:" Grid.Column="0" Grid.Row="3"/>
+                <Entry x:Name="EmailEntry" Grid.Column="1" Grid.Row="3"/>
+
+            </Grid>
+
+            <HorizontalStackLayout Spacing="20" Margin="20">
+                <Button Text="Tamam" WidthRequest="200" Clicked="Ok_Clicked"/>
+                <Button Text="İptal" WidthRequest="200" Clicked="Cancel_Clicked"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
