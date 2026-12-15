@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp_Hf12_MVVM_Rehber.ViewModels"
+             x:Class="MauiApp_Hf12_MVVM_Rehber.Views.KisiEklemeDuzenlemePage"
+             x:DataType="vm:KisiEklemeDuzenlemeViewModel"
+             Title="{Binding Baslik}">
+
+    <ContentPage.BindingContext>
+        <vm:KisiEklemeDuzenlemeViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <!-- MaximumWidthRequest: Windows'ta geniş pencerede form çok yayılmasın -->
+        <VerticalStackLayout Margin="10" Padding="10" Spacing="5" MaximumWidthRequest="500">
+
+            <!-- Resim alanı: yuvarlak resim + kamera/galeri ve sil düğmeleri -->
+            <Border Padding="10" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image WidthRequest="100" HeightRequest="100"
+                           HorizontalOptions="Center" Aspect="AspectFill"
+                           Source="{Binding Kisi.Resim}">
+                        <Image.Clip>
+                            <EllipseGeometry Center="50,50" RadiusX="50" RadiusY="50" />
+                        </Image.Clip>
+                    </Image>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                        <ImageButton Source="camera.png" WidthRequest="40" HeightRequest="40" Padding="4"
+                                     ToolTipProperties.Text="Kamera / Galeri"
+                                     SemanticProperties.Description="Resim seç"
+                                     Command="{Binding ResimCommand}" />
+                        <ImageButton Source="trash.png" WidthRequest="40" HeightRequest="40" Padding="4"
+                                     ToolTipProperties.Text="Resmi kaldır"
+                                     SemanticProperties.Description="Resmi kaldır"
+                                     Command="{Binding ResimSilCommand}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Id: kullanıcı değiştirmez, yalnızca gösterilir -->
+            <Label Text="{Binding Kisi.Id, StringFormat='Id: {0}'}" TextColor="Gray" FontSize="12"
+                   HorizontalOptions="Center" />
+
+            <!-- Entry.Text iki yönlü bağlıdır; yazdıkça Kisi (kopya) güncellenir -->
+            <Label Text="Adı"/>
+            <Entry Text="{Binding Kisi.Ad}" Placeholder="Adı giriniz"/>
+            <Label Text="Soyadı"/>
+            <Entry Text="{Binding Kisi.Soyad}" Placeholder="Soyadı giriniz"/>
+            <Label Text="Telefon"/>
+            <Entry Text="{Binding Kisi.Telefon}" Placeholder="Telefon giriniz" Keyboard="Telephone"/>
+            <Label Text="Email"/>
+            <Entry Text="{Binding Kisi.Mail}" Placeholder="Email giriniz" Keyboard="Email"/>
+
+            <!-- Favori -->
+            <HorizontalStackLayout Spacing="10" Margin="0,5,0,0">
+                <Switch IsToggled="{Binding Kisi.Favori}" VerticalOptions="Center" />
+                <Label Text="Favori" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                <Button Grid.Column="0" Text="Kaydet" Command="{Binding KaydetCommand}" />
+                <Button Grid.Column="1" Text="İptal" Command="{Binding IptalCommand}" BackgroundColor="Gray" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

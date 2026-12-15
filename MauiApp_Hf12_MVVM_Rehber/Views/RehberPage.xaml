@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp_Hf12_MVVM_Rehber.ViewModels"
+             xmlns:model="clr-namespace:MauiApp_Hf12_MVVM_Rehber.Models"
+             xmlns:views="clr-namespace:MauiApp_Hf12_MVVM_Rehber.Views"
+             x:Class="MauiApp_Hf12_MVVM_Rehber.Views.RehberPage"
+             x:DataType="vm:RehberViewModel"
+             Title="Rehber">
+
+    <ContentPage.BindingContext>
+        <vm:RehberViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+Ekle" Command="{Binding EkleCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <!-- İki satır şablonu: biri dokunmatik (Android), biri fare (Windows) için.
+         Satırın BindingContext'i bir KisiKayit'tir; komutlar ise RehberViewModel'de.
+         Bu yüzden komutlara RelativeSource AncestorType ile ulaşıyoruz. -->
+    <ContentPage.Resources>
+
+        <!-- 1) ANDROID: SwipeView ile kaydırma -->
+        <DataTemplate x:Key="AndroidSablonu" x:DataType="model:KisiKayit">
+            <SwipeView>
+
+                <!-- Soldan sağa kaydırınca: Favorilere Ekle / Kaldır -->
+                <SwipeView.LeftItems>
+                    <SwipeItems>
+                        <SwipeItem Text="{Binding FavoriMetni}"
+                                   BackgroundColor="#F9A825"
+                                   Command="{Binding FavoriCommand, Source={RelativeSource AncestorType={x:Type vm:RehberViewModel}}, x:DataType=vm:RehberViewModel}"
+                                   CommandParameter="{Binding .}" />
+                    </SwipeItems>
+                </SwipeView.LeftItems>
+
+                <!-- Sağdan sola kaydırınca: Düzenle ve Sil -->
+                <SwipeView.RightItems>
+                    <SwipeItems>
+                        <SwipeItem Text="Düzenle"
+                                   BackgroundColor="#1E88E5"
+                                   Command="{Binding DuzenleCommand, Source={RelativeSource AncestorType={x:Type vm:RehberViewModel}}, x:DataType=vm:RehberViewModel}"
+                                   CommandParameter="{Binding .}" />
+                        <SwipeItem Text="Sil"
+                                   BackgroundColor="#E53935"
+                                   Command="{Binding SilCommand, Source={RelativeSource AncestorType={x:Type vm:RehberViewModel}}, x:DataType=vm:RehberViewModel}"
+                                   CommandParameter="{Binding .}" />
+                    </SwipeItems>
+                </SwipeView.RightItems>
+
+                <!-- Satırın görünümü -->
+                <views:KisiSatiri />
+            </SwipeView>
+        </DataTemplate>
+
+        <!-- 2) WINDOWS: sağ tıklayınca açılan menü (ContextFlyout) -->
+        <DataTemplate x:Key="WindowsSablonu" x:DataType="model:KisiKayit">
+            <views:KisiSatiri>
+                <FlyoutBase.ContextFlyout>
+                    <MenuFlyout>
+                        <MenuFlyoutItem Text="Düzenle"
+                                        Command="{Binding DuzenleCommand, Source={RelativeSource AncestorType={x:Type vm:RehberViewModel}}, x:DataType=vm:RehberViewModel}"
+                                        CommandParameter="{Binding .}" />
+                        <MenuFlyoutItem Text="{Binding FavoriMetni}"
+                                        Command="{Binding FavoriCommand, Source={RelativeSource AncestorType={x:Type vm:RehberViewModel}}, x:DataType=vm:RehberViewModel}"
+                                        CommandParameter="{Binding .}" />
+                        <MenuFlyoutSeparator />
+                        <MenuFlyoutItem Text="Sil"
+                                        Command="{Binding SilCommand, Source={RelativeSource AncestorType={x:Type vm:RehberViewModel}}, x:DataType=vm:RehberViewModel}"
+                                        CommandParameter="{Binding .}" />
+                    </MenuFlyout>
+                </FlyoutBase.ContextFlyout>
+            </views:KisiSatiri>
+        </DataTemplate>
+
+    </ContentPage.Resources>
+
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- OnPlatform: platforma göre farklı ipucu yazısı -->
+        <Label Grid.Row="0" Padding="15,8" FontSize="13" TextColor="Gray"
+               Text="{OnPlatform Default='Kişiyi sağa kaydır: favori · sola kaydır: düzenle / sil',
+                                 WinUI='Kişiye sağ tıklayın: düzenle / favori / sil'}" />
+
+        <!-- OnPlatform: Windows'ta sağ tık şablonu, diğer platformlarda kaydırma şablonu -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Kisiler}"
+                        SelectionMode="None"
+                        ItemTemplate="{OnPlatform Default={StaticResource AndroidSablonu},
+                                                  WinUI={StaticResource WindowsSablonu}}">
+
+            <CollectionView.EmptyView>
+                <Label Text="+Ekle butonu ile bir kişi ekleyin."
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
