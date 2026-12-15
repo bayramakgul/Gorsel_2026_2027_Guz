@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiApp_Hf13_Firebase.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp_Hf13_Firebase"
+    xmlns:views="clr-namespace:MauiApp_Hf13_Firebase.Views"
+    Title="MauiApp_Hf13_Firebase"
+    Shell.FlyoutBehavior="Disabled">
+
+    <ShellContent
+        Title="Oturum Aç"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+    <ShellContent
+        Title="Rehber"
+        ContentTemplate="{DataTemplate views:RehberPage}"
+        Route="RehberPage" />
+
+</Shell>

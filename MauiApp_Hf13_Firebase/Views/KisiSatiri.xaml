@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Listedeki BİR kişinin görünümü.
+     Android şablonu (SwipeView) da Windows şablonu (sağ tık menüsü) da bu görünümü kullanır;
+     böylece satır tasarımını tek yerde yazmış oluruz. -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:MauiApp_Hf13_Firebase.Models"
+             x:Class="MauiApp_Hf13_Firebase.Views.KisiSatiri"
+             x:DataType="model:KisiKayit">
+
+    <!-- Arka plan rengi önemli:
+         Android'de kaydırma düğmeleri satırın altında gizli kalır,
+         Windows'ta satırın her yerine sağ tıklanabilir. -->
+    <Grid Padding="15,10" ColumnDefinitions="50,*,Auto" ColumnSpacing="12"
+          BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}">
+
+        <!-- Yuvarlak resim (kişinin resmi yoksa model "user.png" döndürür) -->
+        <Image Grid.Column="0" WidthRequest="50" HeightRequest="50"
+               Source="{Binding Resim}" Aspect="AspectFill">
+            <Image.Clip>
+                <EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25" />
+            </Image.Clip>
+        </Image>
+
+        <!-- Ad Soyad, telefon, mail -->
+        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+            <Label Text="{Binding AdSoyad}" FontSize="16" FontAttributes="Bold" />
+            <Label Text="{Binding Telefon}" FontSize="14" TextColor="Gray" />
+            <Label Text="{Binding Mail}" FontSize="12" TextColor="Gray" />
+        </VerticalStackLayout>
+
+        <!-- Favori ise yıldız -->
+        <Label Grid.Column="2" Text="★" FontSize="22" TextColor="#F9A825"
+               VerticalOptions="Center"
+               IsVisible="{Binding Favori}" />
+    </Grid>
+</ContentView>

@@ -5,6 +5,7 @@
   <Project Path="MauiApp_Hf12_MVVM_Rehber/MauiApp_Hf12_MVVM_Rehber.csproj" Id="c5cfc390-2c7c-4f60-aa25-4716d73a7b25">
     <Deploy Solution="Debug|*" />
   </Project>
+  <Project Path="MauiApp_Hf13_Firebase/MauiApp_Hf13_Firebase.csproj" />
   <Project Path="MauiApp_Hf4_Kontroller/MauiApp_Hf04_Kontroller.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
